@@ -102,17 +102,20 @@ pipeline {
           python -m venv .venv
           . .venv/bin/activate
 
+          pip install --upgrade pip
           pip install \
-              -e './plastron-utils[test]' \
-              -e './plastron-client[test]' \
-              -e './plastron-rdf[test]' \
-              -e './plastron-messaging[test]' \
-              -e './plastron-models[test]' \
-              -e './plastron-repo[test]' \
-              -e './plastron-jobs[test]' \
-              -e './plastron-web[test]' \
-              -e './plastron-stomp[test]' \
-              -e './plastron-cli[test]'
+              -e . \
+              -e ./plastron-utils \
+              -e ./plastron-client \
+              -e ./plastron-rdf \
+              -e ./plastron-messaging \
+              -e ./plastron-models \
+              -e ./plastron-repo \
+              -e ./plastron-jobs \
+              -e ./plastron-web \
+              -e ./plastron-stomp \
+              -e ./plastron-cli \
+              --group dev
         '''
       }
     }
@@ -136,9 +139,6 @@ pipeline {
       steps {
         sh '''
           . .venv/bin/activate
-
-          # Install ruff
-          pip install ruff
 
           # Run ruff
           # Send output to standard out for "Record compiler warnings and static analysis results"

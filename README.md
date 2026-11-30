@@ -90,7 +90,9 @@ with the appropriate package name.
 ### Using `uv`
 
 The development environment for this repository can be managed using [uv].
-Clone the repository, and run `uv sync`:
+Clone the repository, and run `uv sync`. The root project's `dev` dependency
+group is installed by default; `--all-extras` also installs the optional
+applications:
 
 ```zsh
 git clone git@github.com:umd-lib/plastron.git
@@ -112,22 +114,25 @@ cd plastron
 python -m venv --prompt "plastron-py$(cat .python-version)" .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install --use-pep517 \
-    -e './plastron-utils[test]' \
-    -e './plastron-client[test]' \
-    -e './plastron-rdf[test]' \
-    -e './plastron-messaging[test]' \
-    -e './plastron-models[test]' \
-    -e './plastron-repo[test]' \
-    -e './plastron-jobs[test]' \
-    -e './plastron-web[test]' \
-    -e './plastron-stomp[test]' \
-    -e './plastron-cli[test]'
+pip install \
+    -e . \
+    -e ./plastron-utils \
+    -e ./plastron-client \
+    -e ./plastron-rdf \
+    -e ./plastron-messaging \
+    -e ./plastron-models \
+    -e ./plastron-repo \
+    -e ./plastron-jobs \
+    -e ./plastron-web \
+    -e ./plastron-stomp \
+    -e ./plastron-cli \
+    --group dev
 ```
 
 This allows for in-place editing of Plastron's source code in the git
 repository (i.e., it is not locked away in a Python site-packages directory
-structure).
+structure). To install an individual package and its development tools, run
+`pip install -e . --group dev` from that package's directory.
 
 ### Code Formatting
 
@@ -160,7 +165,7 @@ information.
 To generate API documentation from the code, use [pdoc]:
 
 ```bash
-pip install pdoc
+pip install --group dev
 ```
 
 To use the built-in, live-reloading web server to generate and browse the 

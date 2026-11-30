@@ -4,8 +4,9 @@ Plastron uses the [pytest] test framework for its tests.
 
 ## Basic Testing
 
-Ensure that you have installed all the packages with the `[test]` extra, 
-as described in [README § Install for development].
+Ensure that you have installed the development dependency group, as described
+in [README § Install for development]. With pip, this is the root project's
+`dev` group; individual packages also define their own `dev` group.
 
 Run pytest:
 
@@ -36,12 +37,6 @@ versions:
 
 ```bash
 pyenv local 3.10.5 3.9.13 3.8.13 3.7.13 3.6.15
-```
-
-Install [tox] and the [tox-pyenv] plugin:
-
-```bash
-pip install tox tox-pyenv
 ```
 
 Run `tox` to test across multiple Python versions:
